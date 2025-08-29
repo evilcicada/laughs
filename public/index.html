@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laushs Health | Care, Counsel & Chat</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">Laushs</div>
+        <div class="nav-actions">
+          <button id="btn-open-auth" class="btn primary">Get Started</button>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>Your Health. Your Team.</h1>
+        <p>Chat with nurses, doctors, surgeons, counsellors, and Laushs AI in one place.</p>
+        <button id="btn-scroll" class="btn ghost">Explore</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="features" id="features">
+        <div class="feature">
+          <h3>Qualified Professionals</h3>
+          <p>Connect with verified nurses, doctors, surgeons, and counsellors.</p>
+        </div>
+        <div class="feature">
+          <h3>Always-On AI</h3>
+          <p>Laushs AI offers friendly guidance. For advice, consult the pros.</p>
+        </div>
+        <div class="feature">
+          <h3>Private & Secure</h3>
+          <p>Your data is protected. You are in control.</p>
+        </div>
+      </section>
+
+      <section class="app">
+        <div class="auth-card" id="auth-card">
+          <div class="tabs">
+            <button data-tab="signup" class="tab active">Sign Up</button>
+            <button data-tab="login" class="tab">Log In</button>
+          </div>
+          <div class="tab-content" id="tab-signup">
+            <form id="form-signup" class="form">
+              <div class="row">
+                <input name="username" placeholder="Username (nurse/doctor/surgeon/counsellor become staff)" required />
+              </div>
+              <div class="row">
+                <input type="email" name="email" placeholder="Email" required />
+              </div>
+              <div class="row">
+                <input type="password" name="password" placeholder="Password (min 6 chars)" required />
+              </div>
+              <div class="grid">
+                <input name="fullName" placeholder="Full name" required />
+                <input name="dateOfBirth" placeholder="Date of birth" />
+                <input name="gender" placeholder="Gender" />
+                <input name="phone" placeholder="Phone" />
+                <input name="address" placeholder="Address" />
+                <input name="emergencyContact" placeholder="Emergency contact" />
+              </div>
+              <button class="btn primary" type="submit">Create Account</button>
+            </form>
+          </div>
+          <div class="tab-content hidden" id="tab-login">
+            <form id="form-login" class="form">
+              <div class="row">
+                <input type="email" name="email" placeholder="Email" required />
+              </div>
+              <div class="row">
+                <input type="password" name="password" placeholder="Password" required />
+              </div>
+              <button class="btn primary" type="submit">Log In</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="app" class="app-shell hidden">
+          <div class="sidebar">
+            <div class="user-card" id="user-card"></div>
+            <div class="rooms">
+              <button class="room" data-room="general"># general</button>
+              <button class="room" data-room="nurse"># nurse</button>
+              <button class="room" data-room="doctor"># doctor</button>
+              <button class="room" data-room="surgeon"># surgeon</button>
+              <button class="room" data-room="counsellor"># counsellor</button>
+              <button class="room" data-room="ai"># ai</button>
+            </div>
+            <button id="btn-logout" class="btn danger">Logout</button>
+          </div>
+          <div class="chat">
+            <div id="messages" class="messages"></div>
+            <div class="composer">
+              <input id="input" placeholder="Type a message..." />
+              <button id="send" class="btn primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Laushs Health</footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/main.js" type="module"></script>
+  </body>
+  </html>
+
+
